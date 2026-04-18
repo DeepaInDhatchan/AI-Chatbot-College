@@ -14,3 +14,42 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Accepts a user query and returns an AI-generated response using RAG
+ * @summary Send a chat message
+ */
+export const SendChatMessageBody = zod.object({
+  message: zod.string().describe("The user's query"),
+  sessionId: zod.string().optional().describe("Optional session identifier"),
+});
+
+export const SendChatMessageResponse = zod.object({
+  reply: zod.string().describe("The AI-generated response"),
+  sources: zod
+    .array(zod.string())
+    .describe("Source URLs used to generate the response"),
+  sessionId: zod.string().optional(),
+});
+
+/**
+ * Returns recent chat messages
+ * @summary Get recent chat history
+ */
+export const getChatHistoryQueryLimitDefault = 20;
+
+export const GetChatHistoryQueryParams = zod.object({
+  limit: zod.coerce.number().default(getChatHistoryQueryLimitDefault),
+});
+
+export const GetChatHistoryResponse = zod.object({
+  messages: zod.array(
+    zod.object({
+      id: zod.number(),
+      role: zod.enum(["user", "assistant"]),
+      content: zod.string(),
+      sessionId: zod.string(),
+      createdAt: zod.string(),
+    }),
+  ),
+});

@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "PET Engineering College Chatbot"
+version = "1.0.0"
+id = "artifacts/pet-chatbot"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21260
+
+[services.development]
+run = "pnpm --filter @workspace/pet-chatbot run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/pet-chatbot", "run", "build" ]
+publicDir = "artifacts/pet-chatbot/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21260"
+BASE_PATH = "/"

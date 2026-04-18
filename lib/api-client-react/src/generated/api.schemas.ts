@@ -8,3 +8,46 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface ChatRequest {
+  /** The user's query */
+  message: string;
+  /** Optional session identifier */
+  sessionId?: string;
+}
+
+export interface ChatResponse {
+  /** The AI-generated response */
+  reply: string;
+  /** Source URLs used to generate the response */
+  sources: string[];
+  sessionId?: string;
+}
+
+export type ChatMessageRole =
+  (typeof ChatMessageRole)[keyof typeof ChatMessageRole];
+
+export const ChatMessageRole = {
+  user: "user",
+  assistant: "assistant",
+} as const;
+
+export interface ChatMessage {
+  id: number;
+  role: ChatMessageRole;
+  content: string;
+  sessionId: string;
+  createdAt: string;
+}
+
+export interface ChatHistoryResponse {
+  messages: ChatMessage[];
+}
+
+export interface ErrorResponse {
+  error: string;
+}
+
+export type GetChatHistoryParams = {
+  limit?: number;
+};

@@ -1,0 +1,79 @@
+Build a full-stack AI chatbot web application for PET Engineering College.
+
+Requirements:
+
+1. Purpose:
+- The chatbot should answer all user queries related to PET Engineering College.
+- It must use https://petengg.ac.in/ as the primary knowledge source.
+- It should provide accurate, concise, and up-to-date answers about:
+  - Courses offered
+  - Admissions
+  - Fees structure
+  - Departments
+  - Faculty
+  - Facilities
+  - Placements
+  - Contact details
+  - Events and announcements
+
+2. Knowledge Base:
+- Scrape or crawl https://petengg.ac.in/ and extract structured content.
+- Store the content in a vector database (like FAISS or ChromaDB).
+- Use embeddings (OpenAI or any free alternative) for semantic search.
+- Implement Retrieval-Augmented Generation (RAG).
+
+3. Backend:
+- Use Python (Flask or FastAPI).
+- Create APIs:
+  - /chat → accepts user query and returns response
+- Integrate LLM (OpenAI / Groq / free model).
+- Use RAG pipeline:
+  - Embed query
+  - Retrieve relevant documents
+  - Generate answer using context
+
+4. Frontend:
+- Simple chat UI (HTML, CSS, JS or React).
+- Features:
+  - Chat window
+  - User input box
+  - Send button
+  - Typing indicator
+  - Chat history
+
+5. AI Behavior:
+- If answer is found → respond clearly.
+- If not found → say:
+  "Sorry, I couldn't find that information. Please visit https://petengg.ac.in/ or contact the college."
+- Keep answers short and student-friendly.
+- Do not hallucinate.
+
+6. Extra Features:
+- Add quick buttons:
+  - "Courses"
+  - "Admissions"
+  - "Fees"
+  - "Placements"
+  - "Contact"
+- Add fallback FAQ suggestions.
+
+7. Deployment:
+- Make it runnable on Replit.
+- Include requirements.txt.
+- Provide instructions to run.
+
+8. Code Quality:
+- Modular structure:
+  - scraper.py
+  - embeddings.py
+  - app.py
+  - frontend/
+- Add comments for clarity.
+
+9. Optional:
+- Add voice input/output
+- Add WhatsApp integration (Twilio API)
+
+Output:
+- Complete working code
+- Step-by-step setup instructions
