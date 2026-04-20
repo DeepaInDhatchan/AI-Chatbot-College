@@ -337,8 +337,16 @@ Government Recognitions:
 ]
 
 
+import re as _re
+
+
 def retrieve_relevant_docs(query, top_k=3):
-    query_words = [w for w in query.lower().split() if len(w) > 2]
+    raw_words = _re.findall(r"[a-zA-Z0-9']+", query.lower())
+    query_words = [w for w in raw_words if len(w) > 2]
+
+    if not query_words:
+        return [e for e in PET_COLLEGE_KNOWLEDGE if e["category"] == "about"][:1]
+
     scored = []
     for entry in PET_COLLEGE_KNOWLEDGE:
         score = 0

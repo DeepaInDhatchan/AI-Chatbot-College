@@ -66,12 +66,12 @@ Guidelines:
             base_url=settings.OPENAI_BASE_URL,
         )
         completion = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model="gpt-5-mini",
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": message},
             ],
-            max_tokens=512,
+            max_completion_tokens=512,
         )
         reply = completion.choices[0].message.content or "Sorry, I couldn't generate a response."
     except Exception as e:
