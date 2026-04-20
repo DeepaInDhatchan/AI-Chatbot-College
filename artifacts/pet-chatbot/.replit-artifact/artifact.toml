@@ -15,16 +15,7 @@ paths = [ "/" ]
 localPort = 21260
 
 [services.development]
-run = "pnpm --filter @workspace/pet-chatbot run dev"
-
-[services.production]
-build = [ "pnpm", "--filter", "@workspace/pet-chatbot", "run", "build" ]
-publicDir = "artifacts/pet-chatbot/dist/public"
-serve = "static"
-
-[[services.production.rewrites]]
-from = "/*"
-to = "/index.html"
+run = "sh /home/runner/workspace/artifacts/pet-chatbot/start.sh"
 
 [services.env]
 PORT = "21260"
