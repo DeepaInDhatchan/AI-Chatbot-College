@@ -69,5 +69,5 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 CSRF_TRUSTED_ORIGINS = ["https://*.replit.dev", "https://*.repl.co", "https://*.replit.app"]
 
-OPENAI_API_KEY = os.environ.get("AI_INTEGRATIONS_OPENAI_API_KEY", "")
-OPENAI_BASE_URL = os.environ.get("AI_INTEGRATIONS_OPENAI_BASE_URL", "https://api.openai.com/v1")
+OPENAI_API_KEY = ""
+OPENAI_BASE_URL = "https://api.groq.com/openai/v1"

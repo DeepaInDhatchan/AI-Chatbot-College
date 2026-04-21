@@ -37,7 +37,7 @@ def chat_api(request):
     )
     sources = list(dict.fromkeys(doc["url"] for doc in relevant_docs))
 
-    system_prompt = f"""You are PETBot, the friendly AI assistant for PET Engineering College (petengg.ac.in), located in Rajapalaiyam, Tamil Nadu, India.
+    system_prompt = f"""You are PETBot, the friendly AI assistant for PET Engineering College (petengg.ac.in), located in Vallioor, Tamil Nadu, India.
 
 Your job is to help students, parents, and visitors get accurate information about the college.
 
@@ -65,16 +65,19 @@ Guidelines:
             api_key=settings.OPENAI_API_KEY,
             base_url=settings.OPENAI_BASE_URL,
         )
+
+
         completion = client.chat.completions.create(
-            model="gpt-5-mini",
+            model="llama-3.1-8b-instant",
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": message},
             ],
-            max_completion_tokens=512,
+            #max_completion_tokens=512,
         )
         reply = completion.choices[0].message.content or "Sorry, I couldn't generate a response."
     except Exception as e:
+        print(e)
         reply = "Sorry, I'm having trouble connecting right now. Please try again or contact the college at 04563-221008."
 
     try:
